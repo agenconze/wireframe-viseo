@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VISEO Paris — Cabinet de transformation digitale</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --dark: #001C21;
+    --dark-2: #002C35;
+    --green: #3DFFA0;
+    --green-hover: #00E882;
+    --white: #FFFFFF;
+    --off-white: #F7F8F6;
+    --text: #1A1A1A;
+    --text-muted: #6B7280;
+    --border: #E5E7EB;
+    --border-dark: rgba(255,255,255,0.08);
+    --nav-height: 64px;
+    --max-w: 1200px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    background: var(--white);
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─────────────────────────────────────────
+     NAV
+  ───────────────────────────────────────── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--dark);
+    height: var(--nav-height);
+    display: flex;
+    align-items: center;
+    padding: 0 48px;
+    gap: 40px;
+  }
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--white);
+    letter-spacing: 2px;
+    text-decoration: none;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .nav-logo-sep { width: 1px; height: 18px; background: rgba(255,255,255,0.25); }
+  .nav-logo small {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 9.5px;
+    font-weight: 300;
+    letter-spacing: 1px;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.3;
+    text-transform: uppercase;
+  }
+  .nav-links { display: flex; align-items: center; gap: 4px; flex: 1; }
+  .nav-links a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 13.5px;
+    padding: 6px 14px;
+    border-radius: 4px;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-links .active {
+    background: var(--green);
+    color: var(--dark);
+    font-weight: 600;
+    border-radius: 100px;
+  }
+  .nav-right { display: flex; align-items: center; gap: 16px; }
+  .nav-lang {
+    font-size: 12px;
+    color: rgba(255,255,255,0.55);
+    border: 1px solid rgba(255,255,255,0.18);
+    padding: 4px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  /* ─────────────────────────────────────────
+     BREADCRUMB
+  ───────────────────────────────────────── */
+  .breadcrumb {
+    padding: 14px 48px;
+    font-size: 12.5px;
+    color: rgba(255,255,255,0.4);
+    border-bottom: 1px solid var(--border-dark);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--dark);
+  }
+  .breadcrumb a { color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.15s; }
+  .breadcrumb a:hover { color: rgba(255,255,255,0.85); }
+  .breadcrumb span { color: rgba(255,255,255,0.18); }
+
+  /* ─────────────────────────────────────────
+     1. HERO
+  ───────────────────────────────────────── */
+  .hero {
+    background: var(--dark);
+    padding: 72px 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -100px; left: -60px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(0,140,200,0.14) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; right: 10%;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(61,255,160,0.06) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .hero-inner {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    position: relative;
+  }
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 20px;
+  }
+  .hero-tag::before { content: ''; width: 24px; height: 2px; background: var(--green); }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(32px, 4.5vw, 54px);
+    font-weight: 400;
+    color: var(--white);
+    line-height: 1.12;
+    margin-bottom: 24px;
+    letter-spacing: -0.5px;
+  }
+  .hero-intro {
+    font-size: 17px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.7;
+    max-width: 560px;
+    margin-bottom: 36px;
+  }
+  .hero-ctas { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--green);
+    color: var(--dark);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 13px 24px;
+    border-radius: 4px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    white-space: nowrap;
+  }
+  .btn-primary:hover { background: var(--green-hover); transform: translateY(-1px); }
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: rgba(255,255,255,0.75);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 13px 20px;
+    border-radius: 4px;
+    text-decoration: none;
+    border: 1.5px solid rgba(255,255,255,0.2);
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+    white-space: nowrap;
+  }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.5); color: var(--white); }
+
+  /* Hero right: info cards */
+  .hero-cards { display: flex; flex-direction: column; gap: 16px; }
+  .hero-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px;
+    padding: 24px;
+  }
+  .hero-card-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 10px;
+  }
+  .hero-card p { font-size: 14px; color: rgba(255,255,255,0.6); line-height: 1.6; }
+
+  /* Hero stat strip */
+  .hero-stats {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding-top: 52px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    position: relative;
+  }
+  .hero-stat { padding: 0 32px; border-right: 1px solid rgba(255,255,255,0.08); }
+  .hero-stat:first-child { padding-left: 0; }
+  .hero-stat:last-child { border-right: none; }
+  .hero-stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 38px;
+    font-weight: 400;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .hero-stat-num em { font-style: normal; color: var(--green); }
+  .hero-stat-label { font-size: 13px; color: rgba(255,255,255,0.45); line-height: 1.4; }
+
+  /* ─────────────────────────────────────────
+     SECTION HELPERS
+  ───────────────────────────────────────── */
+  .section-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--dark);
+    margin-bottom: 18px;
+  }
+  .section-eyebrow::before { content: ''; width: 20px; height: 2px; background: var(--green); }
+  .section-eyebrow.light { color: var(--green); }
+  .section-eyebrow.light::before { background: var(--green); }
+
+  .link-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: gap 0.15s;
+  }
+  .link-all:hover { gap: 14px; }
+  .link-all span { display: inline-block; width: 24px; height: 1.5px; background: var(--green); }
+
+  /* ─────────────────────────────────────────
+     2. PRÉSENTATION BUREAU
+  ───────────────────────────────────────── */
+  .presentation {
+    padding: 96px 48px;
+    background: var(--white);
+  }
+  .presentation-inner {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .presentation-text h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(26px, 3vw, 38px);
+    font-weight: 400;
+    color: var(--dark);
+    line-height: 1.2;
+    margin-bottom: 20px;
+  }
+  .presentation-text p {
+    font-size: 16px;
+    color: #3C3C3C;
+    line-height: 1.75;
+    margin-bottom: 18px;
+  }
+  .presentation-text p:last-of-type { margin-bottom: 28px; }
+  .badge-partner {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--off-white);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 16px;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 8px;
+  }
+  .badge-partner strong { color: var(--dark); font-weight: 600; }
+  .badge-icon {
+    width: 32px; height: 32px;
+    background: var(--dark);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--green);
+    font-size: 14px;
+  }
+  .presentation-visual { position: relative; }
+  .img-block {
+    width: 100%;
+    aspect-ratio: 4/3;
+    background: linear-gradient(145deg, var(--dark) 0%, #00404F 45%, #002C38 100%);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+  .img-block::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      -45deg, transparent, transparent 22px,
+      rgba(255,255,255,0.02) 22px, rgba(255,255,255,0.02) 44px
+    );
+  }
+  .img-block-inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    color: rgba(255,255,255,0.2);
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .img-block-inner svg { opacity: 0.25; }
+  .presentation-visual-tag {
+    position: absolute;
+    bottom: -16px;
+    right: 24px;
+    background: var(--green);
+    color: var(--dark);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 8px 16px;
+    border-radius: 4px;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+  }
+
+  /* ─────────────────────────────────────────
+     3. NOS EXPERTISES (service cards)
+  ───────────────────────────────────────── */
+  .expertises {
+    padding: 96px 48px;
+    background: var(--off-white);
+    border-top: 1px solid var(--border);
+  }
+  .expertises-inner { max-width: var(--max-w); margin: 0 auto; }
+  .expertises-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 48px;
+  }
+  .expertises-header h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(26px, 3vw, 38px);
+    font-weight: 400;
+    color: var(--dark);
+    line-height: 1.2;
+  }
+  /* Reuse exact .services-grid / .service-card from service template */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+  .service-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 28px 26px;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--green);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.25s ease;
+  }
+  .service-card:hover {
+    border-color: rgba(0,28,33,0.2);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(0,28,33,0.07);
+  }
+  .service-card:hover::before { transform: scaleY(1); }
+  .service-card-icon {
+    width: 40px; height: 40px;
+    background: var(--off-white);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--dark);
+    transition: background 0.2s;
+    flex-shrink: 0;
+  }
+  .service-card:hover .service-card-icon { background: #E6FFF4; }
+  .service-card h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--dark);
+    line-height: 1.35;
+    flex: 1;
+  }
+  .service-card p {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+  .service-card-link {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--dark);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border-top: 1px solid var(--border);
+    padding-top: 14px;
+    margin-top: 4px;
+    transition: gap 0.15s, color 0.15s;
+  }
+  .service-card:hover .service-card-link { color: #007A50; gap: 10px; }
+
+  /* ─────────────────────────────────────────
+     4. LOCALISATION (carte + infos)
+  ───────────────────────────────────────── */
+  .localisation {
+    padding: 96px 48px;
+    background: var(--white);
+  }
+  .localisation-inner {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .localisation-text h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(26px, 3vw, 38px);
+    font-weight: 400;
+    color: var(--dark);
+    line-height: 1.2;
+    margin-bottom: 24px;
+  }
+  .localisation-text p {
+    font-size: 15.5px;
+    color: #3C3C3C;
+    line-height: 1.75;
+    margin-bottom: 16px;
+  }
+  .localisation-infos {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-top: 32px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .localisation-info-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .localisation-info-row:last-child { border-bottom: none; }
+  .localisation-info-icon {
+    width: 36px; height: 36px;
+    background: var(--dark);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--green);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .localisation-info-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+  .localisation-info-value {
+    font-size: 14.5px;
+    color: var(--dark);
+    font-weight: 500;
+    line-height: 1.45;
+  }
+  .localisation-info-value a {
+    color: var(--dark);
+    text-decoration: none;
+    border-bottom: 1.5px solid var(--green);
+    transition: color 0.15s;
+  }
+  .localisation-info-value a:hover { color: #007A50; }
+
+  /* Map embed */
+  .map-block {
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    aspect-ratio: 4/3.2;
+    position: relative;
+  }
+  .map-block iframe {
+    width: 100%;
+    height: 100%;
+    display: block;
+    border: none;
+  }
+  .map-caption {
+    background: var(--dark);
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .map-caption-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--green);
+    flex-shrink: 0;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.3); }
+  }
+  .map-caption span {
+    font-size: 12.5px;
+    color: rgba(255,255,255,0.55);
+  }
+  .map-caption strong { color: var(--white); font-weight: 600; }
+
+  /* ─────────────────────────────────────────
+     5. AUTRES BUREAUX EN FRANCE
+  ───────────────────────────────────────── */
+  .bureaux-france {
+    padding: 96px 48px;
+    background: var(--off-white);
+    border-top: 1px solid var(--border);
+  }
+  .bureaux-france-inner { max-width: var(--max-w); margin: 0 auto; }
+  .bureaux-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 48px;
+  }
+  .bureaux-header h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(26px, 3vw, 36px);
+    font-weight: 400;
+    color: var(--dark);
+    line-height: 1.2;
+  }
+  .bureaux-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  /* Reuses .service-card but styled for location */
+  .bureau-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 28px 26px;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .bureau-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--green);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.25s ease;
+  }
+  .bureau-card:hover {
+    border-color: rgba(0,28,33,0.2);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(0,28,33,0.07);
+  }
+  .bureau-card:hover::before { transform: scaleY(1); }
+  .bureau-card-icon {
+    width: 36px; height: 36px;
+    background: var(--off-white);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--dark);
+    flex-shrink: 0;
+    transition: background 0.2s;
+  }
+  .bureau-card:hover .bureau-card-icon { background: #E6FFF4; }
+  .bureau-card-city {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--dark);
+    line-height: 1.3;
+  }
+  .bureau-card-country {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 500;
+  }
+  .bureau-card-link {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--dark);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+    margin-top: 4px;
+    transition: gap 0.15s, color 0.15s;
+  }
+  .bureau-card:hover .bureau-card-link { color: #007A50; gap: 10px; }
+
+  /* ─────────────────────────────────────────
+     6. BUREAUX INTERNATIONAUX
+  ───────────────────────────────────────── */
+  .bureaux-intl {
+    padding: 96px 48px;
+    background: var(--dark);
+    position: relative;
+    overflow: hidden;
+  }
+  .bureaux-intl::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: 5%;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(61,255,160,0.05) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .bureaux-intl-inner { max-width: var(--max-w); margin: 0 auto; position: relative; }
+  .bureaux-intl-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 48px;
+  }
+  .bureaux-intl-header h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(26px, 3vw, 36px);
+    font-weight: 400;
+    color: var(--white);
+    line-height: 1.2;
+  }
+  .bureaux-intl-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .bureau-intl-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px;
+    padding: 24px 22px;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: background 0.2s, border-color 0.2s, transform 0.2s;
+  }
+  .bureau-intl-card:hover {
+    background: rgba(61,255,160,0.05);
+    border-color: rgba(61,255,160,0.2);
+    transform: translateY(-2px);
+  }
+  .bureau-intl-flag {
+    font-size: 22px;
+    line-height: 1;
+  }
+  .bureau-intl-city {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--white);
+    line-height: 1.3;
+  }
+  .bureau-intl-country {
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 500;
+  }
+  .bureau-intl-arrow {
+    font-size: 12px;
+    color: var(--green);
+    margin-top: 4px;
+    transition: gap 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+  }
+  .bureau-intl-card:hover .bureau-intl-arrow { gap: 10px; }
+
+  /* ─────────────────────────────────────────
+     7. FAQ
+  ───────────────────────────────────────── */
+  .faq {
+    padding: 96px 48px;
+    background: var(--white);
+  }
+  .faq-inner {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .faq-left h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(26px, 2.8vw, 36px);
+    font-weight: 400;
+    color: var(--dark);
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+  .faq-left p {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.65;
+    margin-bottom: 28px;
+  }
+  .faq-contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--dark);
+    text-decoration: none;
+    border-bottom: 1.5px solid var(--green);
+    padding-bottom: 2px;
+    transition: color 0.15s;
+  }
+  .faq-contact-link:hover { color: #007A50; }
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--border);
+  }
+  .faq-item { border-bottom: 1px solid var(--border); }
+  .faq-question {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px 0;
+    cursor: pointer;
+    user-select: none;
+  }
+  .faq-question h3 {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--dark);
+    line-height: 1.4;
+    flex: 1;
+  }
+  .faq-item.open .faq-question h3 { font-weight: 600; }
+  .faq-toggle {
+    width: 28px; height: 28px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-size: 16px;
+    flex-shrink: 0;
+    transition: background 0.15s, border-color 0.15s, transform 0.25s;
+    line-height: 1;
+  }
+  .faq-item.open .faq-toggle {
+    background: var(--dark);
+    border-color: var(--dark);
+    color: var(--green);
+    transform: rotate(45deg);
+  }
+  .faq-answer {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.3s ease;
+  }
+  .faq-item.open .faq-answer { grid-template-rows: 1fr; }
+  .faq-answer-inner { overflow: hidden; }
+  .faq-answer p {
+    font-size: 15px;
+    color: #444;
+    line-height: 1.72;
+    padding-bottom: 20px;
+  }
+
+  /* ─────────────────────────────────────────
+     FOOTER
+  ───────────────────────────────────────── */
+  footer {
+    background: var(--dark);
+    padding: 40px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .footer-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    color: var(--white);
+    letter-spacing: 2px;
+  }
+  .footer-links { display: flex; gap: 24px; flex-wrap: wrap; }
+  .footer-links a {
+    font-size: 13px;
+    color: rgba(255,255,255,0.45);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--green); }
+  .footer-copy { font-size: 12.5px; color: rgba(255,255,255,0.3); }
+
+  /* ─────────────────────────────────────────
+     RESPONSIVE
+  ───────────────────────────────────────── */
+  @media (max-width: 1024px) {
+    .hero-stats { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .hero-stat { border-right: none; padding: 0; }
+    .presentation-inner { grid-template-columns: 1fr; }
+    .localisation-inner { grid-template-columns: 1fr; }
+    .bureaux-intl-grid { grid-template-columns: repeat(3, 1fr); }
+    .faq-inner { grid-template-columns: 1fr; gap: 40px; }
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+    .bureaux-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .breadcrumb { padding: 12px 20px; }
+    .hero { padding: 56px 20px 64px; }
+    .presentation, .expertises, .localisation, .bureaux-france, .bureaux-intl, .faq { padding: 64px 20px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .bureaux-grid { grid-template-columns: 1fr; }
+    .bureaux-intl-grid { grid-template-columns: repeat(2, 1fr); }
+    footer { flex-direction: column; padding: 32px 20px; text-align: center; }
+    .footer-links { justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     NAV
+════════════════════════════════════════ -->
+<nav>
+  <a href="#" class="nav-logo">
+    VISEO
+    <span class="nav-logo-sep"></span>
+    <small>Positive<br>Digital<br>Makers</small>
+  </a>
+  <div class="nav-links">
+    <a href="#">Insights</a>
+    <a href="#">Services</a>
+    <a href="#">Secteurs</a>
+    <a href="#">À propos</a>
+    <a href="#">Actualités</a>
+    <a href="#" class="active">Implantations</a>
+  </div>
+  <div class="nav-right">
+    <div class="nav-lang">FR ▾</div>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════
+     BREADCRUMB
+════════════════════════════════════════ -->
+<div class="breadcrumb">
+  <a href="#">Accueil</a>
+  <span>›</span>
+  <a href="#">Implantations</a>
+  <span>›</span>
+  France
+  <span>›</span>
+  Paris
+</div>
+
+<!-- ══════════════════════════════════════
+     1. HERO
+════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-inner">
+    <!-- Left -->
+    <div class="hero-left">
+      <div class="hero-tag">Bureau · Paris · France</div>
+      <h1>VISEO Paris,<br>cabinet de transformation<br>digitale</h1>
+      <p class="hero-intro">
+        Présent à Paris depuis plus de 20 ans, VISEO accompagne les grandes entreprises et ETI franciliennes dans leurs projets de transformation digitale — de la stratégie data à l'intégration SAP, en passant par le commerce digital et l'expérience client.
+      </p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn-primary">
+          Contacter le bureau de Paris
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#expertises" class="btn-ghost">Voir nos expertises</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats strip -->
+  <div class="hero-stats" style="margin-top: 52px;">
+    <div class="hero-stat">
+      <div class="hero-stat-num">500<em>+</em></div>
+      <div class="hero-stat-label">Collaborateurs en France</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">20<em>+</em></div>
+      <div class="hero-stat-label">Années de présence à Paris</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">300<em>+</em></div>
+      <div class="hero-stat-label">Projets livrés en Île-de-France</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">29</div>
+      <div class="hero-stat-label">Implantations mondiales</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     2. PRÉSENTATION DU BUREAU
+════════════════════════════════════════ -->
+<section class="presentation">
+  <div class="presentation-inner">
+    <div class="presentation-text">
+      <div class="section-eyebrow">À propos du bureau</div>
+      <h2>Un ancrage parisien au cœur de la transformation des grandes entreprises</h2>
+      <p>
+        Le bureau de Paris est le siège historique de VISEO en France. Il réunit des équipes pluridisciplinaires — consultants, architectes de solutions, data engineers et experts métier — qui interviennent auprès des directions IT et métier des grands comptes franciliens.
+      </p>
+      <p>
+        Fort d'un ecosystème de partenaires technologiques de premier plan (SAP, Salesforce, Google Cloud, Microsoft), le bureau de Paris pilote des transformations de bout en bout : de la conception de la roadmap digitale jusqu'à la mise en production et le MCO des solutions déployées.
+      </p>
+      <a href="#contact" class="btn-primary" style="margin-top: 8px;">
+        Prendre rendez-vous
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div class="presentation-visual">
+      <div class="img-block">
+        <div class="img-block-inner">
+          <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+          <span>VISEO Paris</span>
+        </div>
+      </div>
+      <div class="presentation-visual-tag">Bureau principal · France</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     3. NOS EXPERTISES
+════════════════════════════════════════ -->
+<section class="expertises" id="expertises">
+  <div class="expertises-inner">
+    <div class="expertises-header">
+      <div>
+        <div class="section-eyebrow">Nos expertises</div>
+        <h2>Nos expertises pour vous accompagner à Paris</h2>
+      </div>
+      <a href="/services" class="link-all">
+        Tous nos services <span></span> →
+      </a>
+    </div>
+
+    <div class="services-grid">
+
+      <!-- Data & AI -->
+      <a href="/services/data-ai" class="service-card">
+        <div class="service-card-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+        </div>
+        <h3>Data & AI</h3>
+        <p>Valorisation de vos données, gouvernance, architectures cloud et IA appliquée à vos processus métier.</p>
+        <div class="service-card-link">Découvrir → </div>
+      </a>
+
+      <!-- SAP -->
+      <a href="/services/sap" class="service-card">
+        <div class="service-card-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <h3>SAP</h3>
+        <p>Intégration, migration S/4HANA, optimisation des processus ERP pour les industries et services.</p>
+        <div class="service-card-link">Découvrir → </div>
+      </a>
+
+      <!-- Digital Commerce -->
+      <a href="/services/digital-commerce" class="service-card">
+        <div class="service-card-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        </div>
+        <h3>Digital Commerce</h3>
+        <p>Plateformes e-commerce B2B/B2C, PIM, OMS et stratégies d'accélération des ventes en ligne.</p>
+        <div class="service-card-link">Découvrir → </div>
+      </a>
+
+      <!-- Customer Experience -->
+      <a href="/services/customer-experience" class="service-card">
+        <div class="service-card-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <h3>Customer Experience</h3>
+        <p>CRM, Salesforce, personnalisation et stratégies omnicanal pour renforcer la relation client.</p>
+        <div class="service-card-link">Découvrir → </div>
+      </a>
+
+      <!-- Cloud & DevOps -->
+      <a href="/services/cloud-devops" class="service-card">
+        <div class="service-card-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg>
+        </div>
+        <h3>Cloud & DevOps</h3>
+        <p>Architecture cloud, migration, CI/CD et modernisation des SI pour accélérer votre time-to-market.</p>
+        <div class="service-card-link">Découvrir → </div>
+      </a>
+
+      <!-- Cybersecurity -->
+      <a href="/services/cybersecurity" class="service-card">
+        <div class="service-card-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3>Cybersecurity</h3>
+        <p>Audit, stratégie de sécurité, conformité et protection des actifs digitaux de votre organisation.</p>
+        <div class="service-card-link">Découvrir → </div>
+      </a>
+
+      <!-- Product Management -->
+      <a href="/services/product-management" class="service-card">
+        <div class="service-card-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <h3>Product Management</h3>
+        <p>Cadrage produit, roadmap, UX research et accompagnement des équipes produit agiles.</p>
+        <div class="service-card-link">Découvrir → </div>
+      </a>
+
+      <!-- Transformation Digitale -->
+      <a href="/services/transformation-digitale" class="service-card">
+        <div class="service-card-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+        </div>
+        <h3>Transformation Digitale</h3>
+        <p>Stratégie, conduite du changement et accompagnement des organisations dans leur mutation digitale.</p>
+        <div class="service-card-link">Découvrir → </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     4. LOCALISATION (CARTE + INFOS)
+════════════════════════════════════════ -->
+<section class="localisation" id="contact">
+  <div class="localisation-inner">
+    <!-- Left: text + infos -->
+    <div class="localisation-text">
+      <div class="section-eyebrow">Nous trouver</div>
+      <h2>Retrouvez VISEO à Paris</h2>
+      <p>
+        Notre bureau parisien est situé à Boulogne-Billancourt, à deux pas du périphérique et facilement accessible depuis le centre de Paris. Nos équipes vous accueillent sur rendez-vous pour co-construire vos projets de transformation.
+      </p>
+      <p>
+        Pour tout renseignement sur nos offres, un projet à cadrer ou une candidature, n'hésitez pas à nous contacter directement par téléphone ou par e-mail.
+      </p>
+
+      <div class="localisation-infos">
+        <div class="localisation-info-row">
+          <div class="localisation-info-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <div class="localisation-info-label">Adresse</div>
+            <div class="localisation-info-value">94-96, Rue de Paris<br>92100 Boulogne-Billancourt</div>
+          </div>
+        </div>
+        <div class="localisation-info-row">
+          <div class="localisation-info-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.44 2 2 0 0 1 3.58 1.25h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div>
+            <div class="localisation-info-label">Téléphone</div>
+            <div class="localisation-info-value"><a href="tel:+33156567100">+33 01 56 56 71 00</a></div>
+          </div>
+        </div>
+        <div class="localisation-info-row">
+          <div class="localisation-info-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div>
+            <div class="localisation-info-label">E-mail</div>
+            <div class="localisation-info-value"><a href="mailto:paris@viseo.com">paris@viseo.com</a></div>
+          </div>
+        </div>
+        <div class="localisation-info-row">
+          <div class="localisation-info-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div>
+            <div class="localisation-info-label">Horaires d'ouverture</div>
+            <div class="localisation-info-value">Lundi – Vendredi : 9h00 – 18h30</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: map -->
+    <div>
+      <div class="map-block">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2625.5862614755655!2d2.2325!3d48.8389!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2s94-96+Rue+de+Paris+92100+Boulogne-Billancourt!5e0!3m2!1sfr!2sfr!4v1699999999999!5m2!1sfr!2sfr"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="VISEO Paris — 94-96 Rue de Paris, Boulogne-Billancourt">
+        </iframe>
+      </div>
+      <div class="map-caption">
+        <div class="map-caption-dot"></div>
+        <span><strong>VISEO Paris</strong> · 94-96 Rue de Paris, 92100 Boulogne-Billancourt</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     5. AUTRES BUREAUX EN FRANCE
+════════════════════════════════════════ -->
+<section class="bureaux-france">
+  <div class="bureaux-france-inner">
+    <div class="bureaux-header">
+      <div>
+        <div class="section-eyebrow">Maillage national</div>
+        <h2>Nos autres bureaux en France</h2>
+      </div>
+      <a href="/implantations/france" class="link-all">
+        Voir toute la France <span></span> →
+      </a>
+    </div>
+
+    <div class="bureaux-grid">
+
+      <a href="/implantations/aix-en-provence" class="bureau-card">
+        <div class="bureau-card-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div class="bureau-card-city">Aix-en-Provence</div>
+        <div class="bureau-card-country">France · Provence-Alpes-Côte d'Azur</div>
+        <div class="bureau-card-link">Voir le bureau →</div>
+      </a>
+
+      <a href="/implantations/grenoble" class="bureau-card">
+        <div class="bureau-card-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div class="bureau-card-city">Grenoble</div>
+        <div class="bureau-card-country">France · Auvergne-Rhône-Alpes</div>
+        <div class="bureau-card-link">Voir le bureau →</div>
+      </a>
+
+      <a href="/implantations/lyon" class="bureau-card">
+        <div class="bureau-card-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div class="bureau-card-city">Lyon</div>
+        <div class="bureau-card-country">France · Auvergne-Rhône-Alpes</div>
+        <div class="bureau-card-link">Voir le bureau →</div>
+      </a>
+
+      <a href="/implantations/nantes" class="bureau-card">
+        <div class="bureau-card-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div class="bureau-card-city">Nantes</div>
+        <div class="bureau-card-country">France · Pays de la Loire</div>
+        <div class="bureau-card-link">Voir le bureau →</div>
+      </a>
+
+      <a href="/implantations/toulouse" class="bureau-card">
+        <div class="bureau-card-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div class="bureau-card-city">Toulouse</div>
+        <div class="bureau-card-country">France · Occitanie</div>
+        <div class="bureau-card-link">Voir le bureau →</div>
+      </a>
+
+      <a href="/implantations/morlaix" class="bureau-card">
+        <div class="bureau-card-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div class="bureau-card-city">Morlaix</div>
+        <div class="bureau-card-country">France · Bretagne</div>
+        <div class="bureau-card-link">Voir le bureau →</div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     6. BUREAUX INTERNATIONAUX
+════════════════════════════════════════ -->
+<section class="bureaux-intl">
+  <div class="bureaux-intl-inner">
+    <div class="bureaux-intl-header">
+      <div>
+        <div class="section-eyebrow light">Présence mondiale</div>
+        <h2>Nos autres bureaux à l'international</h2>
+      </div>
+      <a href="/implantations" class="link-all">
+        Toutes nos implantations <span></span> →
+      </a>
+    </div>
+
+    <div class="bureaux-intl-grid">
+
+      <a href="/implantations/barcelone" class="bureau-intl-card">
+        <div class="bureau-intl-flag">🇪🇸</div>
+        <div class="bureau-intl-city">Barcelone</div>
+        <div class="bureau-intl-country">Espagne</div>
+        <div class="bureau-intl-arrow">Voir → </div>
+      </a>
+
+      <a href="/implantations/madrid" class="bureau-intl-card">
+        <div class="bureau-intl-flag">🇪🇸</div>
+        <div class="bureau-intl-city">Madrid</div>
+        <div class="bureau-intl-country">Espagne</div>
+        <div class="bureau-intl-arrow">Voir → </div>
+      </a>
+
+      <a href="/implantations/casablanca" class="bureau-intl-card">
+        <div class="bureau-intl-flag">🇲🇦</div>
+        <div class="bureau-intl-city">Casablanca</div>
+        <div class="bureau-intl-country">Maroc</div>
+        <div class="bureau-intl-arrow">Voir → </div>
+      </a>
+
+      <a href="/implantations/singapour" class="bureau-intl-card">
+        <div class="bureau-intl-flag">🇸🇬</div>
+        <div class="bureau-intl-city">Singapour</div>
+        <div class="bureau-intl-country">Singapour</div>
+        <div class="bureau-intl-arrow">Voir → </div>
+      </a>
+
+      <a href="/implantations/sydney" class="bureau-intl-card">
+        <div class="bureau-intl-flag">🇦🇺</div>
+        <div class="bureau-intl-city">Sydney</div>
+        <div class="bureau-intl-country">Australie</div>
+        <div class="bureau-intl-arrow">Voir → </div>
+      </a>
+
+      <a href="/implantations/bangalore" class="bureau-intl-card">
+        <div class="bureau-intl-flag">🇮🇳</div>
+        <div class="bureau-intl-city">Bangalore</div>
+        <div class="bureau-intl-country">Inde</div>
+        <div class="bureau-intl-arrow">Voir → </div>
+      </a>
+
+      <a href="/implantations/new-york" class="bureau-intl-card">
+        <div class="bureau-intl-flag">🇺🇸</div>
+        <div class="bureau-intl-city">New York</div>
+        <div class="bureau-intl-country">États-Unis</div>
+        <div class="bureau-intl-arrow">Voir → </div>
+      </a>
+
+      <a href="/implantations/tokyo" class="bureau-intl-card">
+        <div class="bureau-intl-flag">🇯🇵</div>
+        <div class="bureau-intl-city">Tokyo</div>
+        <div class="bureau-intl-country">Japon</div>
+        <div class="bureau-intl-arrow">Voir → </div>
+      </a>
+
+      <a href="/implantations/hong-kong" class="bureau-intl-card">
+        <div class="bureau-intl-flag">🇭🇰</div>
+        <div class="bureau-intl-city">Hong Kong</div>
+        <div class="bureau-intl-country">Chine (RAS)</div>
+        <div class="bureau-intl-arrow">Voir → </div>
+      </a>
+
+      <a href="/implantations/manila" class="bureau-intl-card">
+        <div class="bureau-intl-flag">🇵🇭</div>
+        <div class="bureau-intl-city">Manila</div>
+        <div class="bureau-intl-country">Philippines</div>
+        <div class="bureau-intl-arrow">Voir → </div>
+      </a>
+
+      <a href="/implantations/bogota" class="bureau-intl-card">
+        <div class="bureau-intl-flag">🇨🇴</div>
+        <div class="bureau-intl-city">Bogotá</div>
+        <div class="bureau-intl-country">Colombie</div>
+        <div class="bureau-intl-arrow">Voir → </div>
+      </a>
+
+      <a href="/implantations/mexico-city" class="bureau-intl-card">
+        <div class="bureau-intl-flag">🇲🇽</div>
+        <div class="bureau-intl-city">Mexico City</div>
+        <div class="bureau-intl-country">Mexique</div>
+        <div class="bureau-intl-arrow">Voir → </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     7. FAQ
+════════════════════════════════════════ -->
+<section class="faq" id="faq">
+  <div class="faq-inner">
+    <div class="faq-left">
+      <div class="section-eyebrow">Questions fréquentes</div>
+      <h2>Tout ce que vous voulez savoir sur VISEO Paris</h2>
+      <p>Vous avez un projet, une question sur nos services ou souhaitez rejoindre nos équipes ? Retrouvez les réponses ci-contre.</p>
+      <a href="/contact" class="faq-contact-link">
+        Contacter le bureau de Paris →
+      </a>
+    </div>
+
+    <div class="faq-list">
+
+      <div class="faq-item open">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <h3>Quels types de projets VISEO Paris accompagne-t-il ?</h3>
+          <div class="faq-toggle">+</div>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <p>Le bureau de Paris intervient sur l'ensemble du spectre de la transformation digitale : projets data et intelligence artificielle, intégration SAP (S/4HANA, SuccessFactors, Ariba), déploiements Salesforce, refonte de plateformes e-commerce, modernisation des infrastructures cloud (AWS, Azure, Google Cloud) et projets de cybersécurité. Nos équipes accompagnent aussi bien les phases de cadrage stratégique que la mise en production et le maintien en condition opérationnelle.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <h3>Dans quels secteurs vos équipes parisiennes sont-elles spécialisées ?</h3>
+          <div class="faq-toggle">+</div>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <p>Les consultants du bureau de Paris travaillent principalement avec des acteurs des secteurs Retail & Distribution, Banque & Assurance, Luxe, Industrie et Services. Leur proximité avec les sièges sociaux des grands groupes franciliens leur confère une expérience approfondie des organisations complexes, des enjeux de gouvernance SI et des contraintes réglementaires spécifiques à ces marchés.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <h3>Est-il possible d'intervenir en dehors de la région parisienne depuis ce bureau ?</h3>
+          <div class="faq-toggle">+</div>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <p>Oui, les équipes de VISEO Paris opèrent sur l'ensemble du territoire national et à l'international, en collaboration étroite avec les autres bureaux du groupe. Grâce à notre organisation en réseau de 29 implantations dans le monde, nous pouvons mobiliser des expertises complémentaires depuis Lyon, Toulouse, Barcelone ou Singapour selon les besoins du projet. Nos modalités d'intervention incluent le présentiel, le remote et des modèles hybrides adaptés à votre organisation.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <h3>Comment rejoindre les équipes de VISEO Paris ?</h3>
+          <div class="faq-toggle">+</div>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <p>VISEO Paris recrute régulièrement des consultants, architectes solutions, data engineers, développeurs et profils fonctionnels SAP/Salesforce. Les postes ouverts sont publiés sur notre page Carrières. Vous pouvez également envoyer une candidature spontanée à l'adresse recrutement-paris@viseo.com. Nous attachons une importance particulière à la culture VISEO — curiosité, bienveillance, esprit d'équipe — autant qu'aux compétences techniques. Des stages et alternances sont également proposés tout au long de l'année.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     FOOTER
+════════════════════════════════════════ -->
+<footer>
+  <div class="footer-logo">VISEO</div>
+  <div class="footer-links">
+    <a href="#">Services</a>
+    <a href="#">Secteurs</a>
+    <a href="#">Implantations</a>
+    <a href="#">Carrières</a>
+    <a href="#">Actualités</a>
+    <a href="#">Contact</a>
+    <a href="#">Mentions légales</a>
+  </div>
+  <div class="footer-copy">© 2025 VISEO — Positive Digital Makers</div>
+</footer>
+
+<script>
+  // FAQ accordion
+  function toggleFaq(el) {
+    const item = el.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  // Offer accordion (if needed by extended pages)
+  document.querySelectorAll('.offer-header').forEach(header => {
+    header.addEventListener('click', () => {
+      const item = header.closest('.offer-item');
+      item.classList.toggle('open');
+    });
+  });
+</script>
+
+</body>
+</html>

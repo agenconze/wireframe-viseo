@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VISEO Banque — Cabinet de transformation digitale pour banques</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --dark: #001C21;
+    --dark-2: #002C35;
+    --green: #3DFFA0;
+    --green-hover: #00E882;
+    --white: #FFFFFF;
+    --off-white: #F7F8F6;
+    --text: #1A1A1A;
+    --text-muted: #6B7280;
+    --border: #E5E7EB;
+    --border-dark: rgba(255,255,255,0.08);
+    --nav-height: 64px;
+    --max-w: 1200px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    background: var(--white);
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--dark);
+    height: var(--nav-height);
+    display: flex; align-items: center;
+    padding: 0 48px; gap: 40px;
+  }
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px; color: var(--white);
+    letter-spacing: 2px; text-decoration: none;
+    flex-shrink: 0; display: flex; align-items: center; gap: 12px;
+  }
+  .nav-logo-sep { width: 1px; height: 18px; background: rgba(255,255,255,0.25); }
+  .nav-logo small {
+    font-family: 'DM Sans', sans-serif; font-size: 9.5px; font-weight: 300;
+    letter-spacing: 1px; color: rgba(255,255,255,0.45); line-height: 1.3; text-transform: uppercase;
+  }
+  .nav-links { display: flex; align-items: center; gap: 4px; flex: 1; }
+  .nav-links a {
+    color: rgba(255,255,255,0.7); text-decoration: none;
+    font-size: 13.5px; padding: 6px 14px; border-radius: 4px; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-links .active {
+    background: var(--green); color: var(--dark); font-weight: 600; border-radius: 100px;
+  }
+  .nav-right { display: flex; align-items: center; gap: 16px; }
+  .nav-lang {
+    font-size: 12px; color: rgba(255,255,255,0.55);
+    border: 1px solid rgba(255,255,255,0.18); padding: 4px 10px; border-radius: 4px; cursor: pointer;
+  }
+
+  /* ─── BREADCRUMB ─── */
+  .breadcrumb {
+    padding: 14px 48px; font-size: 12.5px; color: rgba(255,255,255,0.4);
+    border-bottom: 1px solid var(--border-dark);
+    display: flex; align-items: center; gap: 8px; background: var(--dark);
+  }
+  .breadcrumb a { color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.15s; }
+  .breadcrumb a:hover { color: rgba(255,255,255,0.85); }
+  .breadcrumb span { color: rgba(255,255,255,0.18); }
+
+  /* ─── HERO ─── */
+  .hero {
+    background: var(--dark); padding: 72px 48px 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: -100px; left: -60px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(0,140,200,0.14) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: ''; position: absolute; bottom: -80px; right: 10%;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(61,255,160,0.06) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .hero-inner {
+    max-width: var(--max-w); margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 400px; gap: 80px;
+    align-items: center; position: relative;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--green); margin-bottom: 20px;
+  }
+  .hero-tag::before { content: ''; width: 24px; height: 2px; background: var(--green); }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(32px, 4.5vw, 54px); font-weight: 400;
+    color: var(--white); line-height: 1.12; margin-bottom: 24px; letter-spacing: -0.5px;
+  }
+  .hero-intro {
+    font-size: 17px; color: rgba(255,255,255,0.65); line-height: 1.7;
+    max-width: 560px; margin-bottom: 36px;
+  }
+  .hero-ctas { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--green); color: var(--dark);
+    font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 700;
+    padding: 13px 24px; border-radius: 4px; text-decoration: none;
+    border: none; cursor: pointer; transition: background 0.2s, transform 0.15s; white-space: nowrap;
+  }
+  .btn-primary:hover { background: var(--green-hover); transform: translateY(-1px); }
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: transparent; color: rgba(255,255,255,0.75);
+    font-size: 14px; font-weight: 500; padding: 13px 20px; border-radius: 4px;
+    text-decoration: none; border: 1.5px solid rgba(255,255,255,0.2);
+    cursor: pointer; transition: border-color 0.2s, color 0.2s; white-space: nowrap;
+  }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.5); color: var(--white); }
+
+  .hero-cards { display: flex; flex-direction: column; gap: 16px; }
+  .hero-card {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px; padding: 24px;
+  }
+  .hero-card-label {
+    font-size: 10.5px; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase;
+    color: var(--green); margin-bottom: 10px;
+  }
+  .hero-card p { font-size: 14px; color: rgba(255,255,255,0.6); line-height: 1.6; }
+
+  .hero-stats {
+    max-width: var(--max-w); margin: 0 auto; padding-top: 52px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; position: relative;
+  }
+  .hero-stat { padding: 0 32px; border-right: 1px solid rgba(255,255,255,0.08); }
+  .hero-stat:first-child { padding-left: 0; }
+  .hero-stat:last-child { border-right: none; }
+  .hero-stat-num {
+    font-family: 'DM Serif Display', serif; font-size: 38px; font-weight: 400;
+    color: var(--white); line-height: 1; margin-bottom: 6px;
+  }
+  .hero-stat-num em { font-style: normal; color: var(--green); }
+  .hero-stat-label { font-size: 13px; color: rgba(255,255,255,0.45); line-height: 1.4; }
+
+  /* ─── PRESENTATION ─── */
+  .presentation { padding: 96px 48px; background: var(--white); }
+  .presentation-inner {
+    max-width: var(--max-w); margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  }
+  .section-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--dark); margin-bottom: 18px;
+  }
+  .section-eyebrow::before { content: ''; width: 20px; height: 2px; background: var(--green); }
+  .presentation-text h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(26px, 3vw, 38px); font-weight: 400;
+    color: var(--dark); line-height: 1.2; margin-bottom: 20px;
+  }
+  .presentation-text p {
+    font-size: 16px; color: #3C3C3C; line-height: 1.75; margin-bottom: 18px;
+  }
+  .presentation-text p:last-of-type { margin-bottom: 28px; }
+  .badge-partner {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--off-white); border: 1px solid var(--border);
+    border-radius: 6px; padding: 10px 16px; font-size: 13px; color: var(--text-muted); margin-top: 8px;
+  }
+  .badge-partner strong { color: var(--dark); font-weight: 600; }
+  .badge-icon {
+    width: 32px; height: 32px; background: var(--dark); border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; color: var(--green); font-size: 14px;
+  }
+  .presentation-visual { position: relative; }
+  .img-block {
+    width: 100%; aspect-ratio: 4/3;
+    background: linear-gradient(145deg, var(--dark) 0%, #00404F 45%, #002C38 100%);
+    border-radius: 10px; display: flex; align-items: center; justify-content: center;
+    overflow: hidden; position: relative;
+  }
+  .img-block::before {
+    content: ''; position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      -45deg, transparent, transparent 22px,
+      rgba(255,255,255,0.02) 22px, rgba(255,255,255,0.02) 44px
+    );
+  }
+  .img-block-inner {
+    position: relative; display: flex; flex-direction: column;
+    align-items: center; gap: 10px; color: rgba(255,255,255,0.2);
+    font-size: 12px; letter-spacing: 1px; text-transform: uppercase;
+  }
+  .img-block-inner svg { opacity: 0.25; }
+  .presentation-visual-tag {
+    position: absolute; bottom: -16px; right: 24px;
+    background: var(--green); color: var(--dark);
+    font-size: 12px; font-weight: 700; padding: 8px 16px;
+    border-radius: 4px; letter-spacing: 0.3px; white-space: nowrap;
+  }
+
+  /* ─── SERVICES (cards) ─── */
+  .offers {
+    padding: 96px 48px;
+    background: var(--off-white);
+    border-top: 1px solid var(--border);
+  }
+  .offers-inner { max-width: var(--max-w); margin: 0 auto; }
+  .offers-header {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 64px;
+    margin-bottom: 56px; align-items: end;
+  }
+  .offers-header h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(26px, 3vw, 38px); font-weight: 400;
+    color: var(--dark); line-height: 1.2;
+  }
+  .offers-header-right {
+    font-size: 15.5px; color: var(--text-muted); line-height: 1.65; padding-bottom: 4px;
+  }
+
+  /* ─── SERVICE CARDS GRID ─── */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .service-card {
+    background: var(--white); border: 1px solid var(--border); border-radius: 8px;
+    padding: 28px 26px; text-decoration: none;
+    display: flex; flex-direction: column; gap: 14px;
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: ''; position: absolute; top: 0; left: 0;
+    width: 3px; height: 100%; background: var(--green);
+    transform: scaleY(0); transform-origin: top; transition: transform 0.25s ease;
+  }
+  .service-card:hover {
+    border-color: rgba(0,28,33,0.2);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(0,28,33,0.07);
+  }
+  .service-card:hover::before { transform: scaleY(1); }
+  .service-card-icon {
+    width: 40px; height: 40px; background: var(--off-white); border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--dark); transition: background 0.2s; flex-shrink: 0;
+  }
+  .service-card:hover .service-card-icon { background: #E6FFF4; }
+  .service-card h3 {
+    font-size: 16px; font-weight: 600; color: var(--dark); line-height: 1.35; flex: 1;
+  }
+  .service-card p { font-size: 13.5px; color: var(--text-muted); line-height: 1.55; }
+  .service-card-link {
+    font-size: 13px; font-weight: 600; color: var(--dark);
+    display: flex; align-items: center; gap: 6px;
+    border-top: 1px solid var(--border); padding-top: 14px; margin-top: 4px;
+    transition: gap 0.15s, color 0.15s;
+  }
+  .service-card:hover .service-card-link { color: #007A50; gap: 10px; }
+
+  /* ─── METHOD ─── */
+  .method {
+    padding: 96px 48px; background: var(--dark); position: relative; overflow: hidden;
+  }
+  .method::before {
+    content: ''; position: absolute; bottom: -80px; right: 5%;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(61,255,160,0.06) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .method-inner { max-width: var(--max-w); margin: 0 auto; position: relative; }
+  .method-grid {
+    display: grid; grid-template-columns: 1fr 460px; gap: 80px; align-items: center;
+  }
+  .method-left h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(26px, 3vw, 40px); font-weight: 400;
+    color: var(--white); line-height: 1.18; margin-bottom: 16px;
+  }
+  .method-left > p {
+    font-size: 15.5px; color: rgba(255,255,255,0.6); line-height: 1.75; margin-bottom: 20px;
+  }
+  .method-cta { display: flex; align-items: center; gap: 24px; margin-top: 32px; }
+  .method-visual { position: relative; }
+  .method-img-block {
+    width: 100%; aspect-ratio: 4/3;
+    background: linear-gradient(145deg, #002C38 0%, #005060 45%, #001C28 100%);
+    border-radius: 10px; display: flex; align-items: center; justify-content: center;
+    overflow: hidden; position: relative; border: 1px solid rgba(255,255,255,0.06);
+  }
+  .method-img-block::before {
+    content: ''; position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      -45deg, transparent, transparent 22px,
+      rgba(255,255,255,0.02) 22px, rgba(255,255,255,0.02) 44px
+    );
+  }
+  .method-img-block-inner {
+    position: relative; display: flex; flex-direction: column;
+    align-items: center; gap: 10px; color: rgba(255,255,255,0.2);
+    font-size: 12px; letter-spacing: 1px; text-transform: uppercase;
+  }
+  .method-img-block-inner svg { opacity: 0.2; }
+  .method-visual-tag {
+    position: absolute; bottom: -16px; right: 24px;
+    background: var(--green); color: var(--dark);
+    font-size: 12px; font-weight: 700; padding: 8px 16px;
+    border-radius: 4px; letter-spacing: 0.3px; white-space: nowrap;
+  }
+
+  /* ─── FAQ ─── */
+  .faq { padding: 96px 48px; background: var(--white); }
+  .faq-inner {
+    max-width: var(--max-w); margin: 0 auto;
+    display: grid; grid-template-columns: 380px 1fr; gap: 80px; align-items: start;
+  }
+  .faq-left h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(26px, 2.8vw, 36px); font-weight: 400;
+    color: var(--dark); line-height: 1.2; margin-bottom: 16px;
+  }
+  .faq-left p { font-size: 15px; color: var(--text-muted); line-height: 1.65; margin-bottom: 28px; }
+  .faq-contact-link {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13.5px; font-weight: 600; color: var(--dark);
+    text-decoration: none; border-bottom: 1.5px solid var(--green);
+    padding-bottom: 2px; transition: color 0.15s;
+  }
+  .faq-contact-link:hover { color: #007A50; }
+  .faq-list { display: flex; flex-direction: column; border-top: 1px solid var(--border); }
+  .faq-item { border-bottom: 1px solid var(--border); }
+  .faq-question {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 20px; padding: 20px 0; cursor: pointer; user-select: none;
+  }
+  .faq-question h3 {
+    font-size: 16px; font-weight: 500; color: var(--dark); line-height: 1.4; flex: 1;
+  }
+  .faq-item.open .faq-question h3 { font-weight: 600; }
+  .faq-toggle {
+    width: 28px; height: 28px; border: 1px solid var(--border); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--text-muted); font-size: 16px; flex-shrink: 0;
+    transition: background 0.15s, border-color 0.15s, transform 0.25s; line-height: 1;
+  }
+  .faq-item.open .faq-toggle {
+    background: var(--dark); border-color: var(--dark); color: var(--green); transform: rotate(45deg);
+  }
+  .faq-answer { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.3s ease; }
+  .faq-item.open .faq-answer { grid-template-rows: 1fr; }
+  .faq-answer-inner { overflow: hidden; }
+  .faq-answer p { font-size: 15px; color: #444; line-height: 1.72; padding-bottom: 20px; }
+
+  /* ─── ARTICLES ─── */
+  .articles { background: var(--dark); padding: 80px 48px; }
+  .articles-inner { max-width: var(--max-w); margin: 0 auto; }
+  .articles-top {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    margin-bottom: 48px; gap: 24px;
+  }
+  .articles-top h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(24px, 3vw, 36px); font-weight: 400;
+    color: var(--white); line-height: 1.2; max-width: 480px;
+  }
+  .link-all {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 13.5px; font-weight: 600; color: var(--green);
+    text-decoration: none; white-space: nowrap; transition: gap 0.15s;
+  }
+  .link-all:hover { gap: 14px; }
+  .link-all span { display: inline-block; width: 24px; height: 1.5px; background: var(--green); }
+  .articles-list { display: flex; flex-direction: column; }
+  .article-row {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 24px; padding: 22px 0;
+    border-top: 1px solid rgba(255,255,255,0.07);
+    text-decoration: none; transition: padding-left 0.2s;
+  }
+  .article-row:last-child { border-bottom: 1px solid rgba(255,255,255,0.07); }
+  .article-row:hover { padding-left: 8px; }
+  .article-row:hover .article-row-title { color: var(--green); }
+  .article-row:hover .article-row-link { color: var(--green); }
+  .article-row-left { display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .article-row-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 11px; font-weight: 600; letter-spacing: 1.3px; text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+  }
+  .article-tag {
+    display: inline-block; font-size: 10px; font-weight: 700;
+    letter-spacing: 1px; text-transform: uppercase;
+    color: var(--dark); background: var(--green); padding: 2px 8px; border-radius: 3px;
+  }
+  .article-row-title {
+    font-family: 'DM Serif Display', serif; font-size: 19px; font-weight: 400;
+    color: var(--white); line-height: 1.3; transition: color 0.2s;
+  }
+  .article-row-link {
+    font-size: 13px; color: rgba(255,255,255,0.4); white-space: nowrap;
+    display: flex; align-items: center; gap: 10px; flex-shrink: 0; transition: color 0.2s;
+  }
+  .article-row-link span { display: inline-block; width: 24px; height: 1px; background: currentColor; }
+
+  /* ─── AUTRES INDUSTRIES ─── */
+  .other-services {
+    padding: 96px 48px; background: var(--off-white); border-top: 1px solid var(--border);
+  }
+  .other-services-inner { max-width: var(--max-w); margin: 0 auto; }
+  .other-services-header {
+    margin-bottom: 48px; display: flex; align-items: flex-end;
+    justify-content: space-between; gap: 24px;
+  }
+  .other-services-header h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(24px, 2.8vw, 34px); font-weight: 400; color: var(--dark); line-height: 1.2;
+  }
+  /* Grille 4 colonnes pour les industries */
+  .industries-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--dark); padding: 40px 48px;
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  }
+  .footer-logo { font-family: 'DM Serif Display', serif; font-size: 20px; color: var(--white); letter-spacing: 2px; }
+  .footer-links { display: flex; gap: 24px; flex-wrap: wrap; }
+  .footer-links a { font-size: 13px; color: rgba(255,255,255,0.45); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--green); }
+  .footer-copy { font-size: 12.5px; color: rgba(255,255,255,0.3); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 1024px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 48px; }
+    .hero-stats { grid-template-columns: repeat(2, 1fr); }
+    .hero-stat { border-right: none; padding: 0; }
+    .presentation-inner { grid-template-columns: 1fr; }
+    .offers-header { grid-template-columns: 1fr; gap: 16px; }
+    .method-grid { grid-template-columns: 1fr; }
+    .faq-inner { grid-template-columns: 1fr; gap: 40px; }
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+    .industries-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .breadcrumb { padding: 12px 20px; }
+    .hero { padding: 56px 20px 64px; }
+    .presentation, .offers, .method, .faq, .articles, .other-services { padding: 64px 20px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .industries-grid { grid-template-columns: repeat(2, 1fr); }
+    footer { flex-direction: column; padding: 32px 20px; text-align: center; }
+    .footer-links { justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     NAV
+════════════════════════════════════════ -->
+<nav>
+  <a href="#" class="nav-logo">
+    VISEO
+    <span class="nav-logo-sep"></span>
+    <small>Positive<br>Digital<br>Makers</small>
+  </a>
+  <div class="nav-links">
+    <a href="#">Insights</a>
+    <a href="#">Services</a>
+    <a href="#" class="active">Secteurs</a>
+    <a href="#">À propos</a>
+    <a href="#">Actualités</a>
+    <a href="#">Carrières</a>
+  </div>
+  <div class="nav-right">
+    <div class="nav-lang">FR ▾</div>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════
+     BREADCRUMB
+════════════════════════════════════════ -->
+<div class="breadcrumb">
+  <a href="#">Accueil</a>
+  <span>›</span>
+  <a href="#">Secteurs</a>
+  <span>›</span>
+  Banque
+</div>
+
+<!-- ══════════════════════════════════════
+     1. HERO
+════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-tag">Secteur Banque &amp; Finance</div>
+      <h1>Cabinet de transformation digitale pour banques</h1>
+      <p class="hero-intro">VISEO accompagne les établissements bancaires dans leur transformation : modernisation des systèmes d'information, conformité réglementaire, exploitation de la donnée et refonte de l'expérience client — au rythme et à l'échelle de chaque organisation.</p>
+      <div class="hero-ctas">
+        <a href="#" class="btn-primary">Parler à un expert →</a>
+        <a href="#services" class="btn-ghost">Nos expertises</a>
+      </div>
+    </div>
+    <div class="hero-cards">
+      <div class="hero-card">
+        <div class="hero-card-label">Contexte</div>
+        <p>Pression réglementaire (DORA, Bâle IV, RGPD), hausse des taux, digitalisation accélérée et irruption des néobanques transforment en profondeur les modèles opérationnels et économiques du secteur.</p>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-label">Enjeux</div>
+        <p>Réduire les coûts IT, industrialiser la conformité, valoriser la donnée client, moderniser le core banking et garantir la résilience cyber face à des menaces toujours plus sophistiquées.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-num">15<em>+</em></div>
+      <div class="hero-stat-label">années d'expérience<br>dans le secteur bancaire</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">80<em>+</em></div>
+      <div class="hero-stat-label">projets livrés<br>pour des banques</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">12</div>
+      <div class="hero-stat-label">grandes banques<br>européennes accompagnées</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num"><em>#1</em></div>
+      <div class="hero-stat-label">Microsoft IA Partner<br>of the Year France 2024</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     2. PRÉSENTATION SECTEUR
+════════════════════════════════════════ -->
+<section class="presentation">
+  <div class="presentation-inner">
+    <div class="presentation-text">
+      <div class="section-eyebrow">Notre approche</div>
+      <h2>Un partenaire qui comprend les contraintes et les ambitions du secteur bancaire</h2>
+      <p>Le secteur bancaire est l'un des plus exigeants en matière de transformation digitale : chaque projet doit concilier agilité et conformité, innovation et stabilité, performance et sécurité. VISEO travaille avec les établissements bancaires depuis plus de 15 ans et maîtrise les réalités opérationnelles du secteur.</p>
+      <p>Nos équipes pluridisciplinaires — experts métier, architectes de solutions, data engineers, spécialistes Murex et consultants SAP — interviennent de bout en bout : de la définition de la feuille de route digitale jusqu'à la mise en production et le maintien en conditions opérationnelles.</p>
+      <div class="badge-partner">
+        <div class="badge-icon">★</div>
+        <span><strong>Partenaires certifiés</strong> — SAP, Microsoft Azure, Salesforce Financial Services Cloud, Murex</span>
+      </div>
+    </div>
+    <div class="presentation-visual">
+      <div class="img-block">
+        <div class="img-block-inner">
+          <svg width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          <span>Secteur Banque</span>
+        </div>
+      </div>
+      <div class="presentation-visual-tag">Core Banking · Conformité · Data · Murex</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     3. EXPERTISE SECTORIELLE
+════════════════════════════════════════ -->
+<section class="presentation" style="background: var(--off-white); border-top: 1px solid var(--border);">
+  <div class="presentation-inner">
+    <div class="presentation-text">
+      <div class="section-eyebrow">Notre expertise</div>
+      <h2>Une connaissance approfondie des systèmes, des réglementations et des usages bancaires</h2>
+      <p>Au-delà de la technologie, nos consultants comprennent les processus métier spécifiques au secteur bancaire : gestion des risques, conformité réglementaire (DORA, Bâle IV, RGPD, NIS2), optimisation des opérations de marché, transformation des fonctions Finance et pilotage de la relation client.</p>
+      <p>Cette double compétence — technique et sectorielle — nous permet d'adresser simultanément les enjeux de la direction IT, des directions métier et des équipes conformité et risk. Nous parlons votre langue, nous connaissons vos contraintes, et nous livrons des solutions concrètes alignées sur vos objectifs stratégiques.</p>
+      <a href="#" class="btn-primary" style="display: inline-flex; align-items: center; gap: 8px; margin-top: 8px;">Échanger avec un expert →</a>
+    </div>
+    <div class="presentation-visual">
+      <div class="img-block">
+        <div class="img-block-inner">
+          <svg width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          <span>Expertise bancaire</span>
+        </div>
+      </div>
+      <div class="presentation-visual-tag">DORA · Bâle IV · SAP · Murex · CRM</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     4. NOS EXPERTISES (SERVICE CARDS)
+════════════════════════════════════════ -->
+<section class="offers" id="services">
+  <div class="offers-inner">
+    <div class="offers-header">
+      <h2>Nos expertises pour accompagner les banques</h2>
+      <p class="offers-header-right">De la modernisation du core banking à l'intelligence artificielle, en passant par la conformité et la cybersécurité — nos équipes couvrent l'ensemble des enjeux de transformation du secteur.</p>
+    </div>
+
+    <div class="services-grid">
+
+      <a href="/services/erp-cloud" class="service-card">
+        <div class="service-card-icon">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <h3>Modern ERP Cloud System</h3>
+        <p>Déployez les nouvelles générations d'ERP pour franchir un cap dans la digitalisation de votre banque. Gagnez en efficacité en intégrant vos processus métiers, en automatisant vos tâches et en accédant en temps réel à vos données de manière sécurisée.</p>
+        <div class="service-card-link">En savoir plus →</div>
+      </a>
+
+      <a href="/services/custom-development" class="service-card">
+        <div class="service-card-icon">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        </div>
+        <h3>Custom Development</h3>
+        <p>Renforcez votre avantage concurrentiel en augmentant la valeur de vos applications grâce à un environnement cloud fonctionnel et réglementaire (refonte, migration, modernisation, consolidation, décommissionnement, remplacement).</p>
+        <div class="service-card-link">En savoir plus →</div>
+      </a>
+
+      <a href="/services/data-analytics-ai" class="service-card">
+        <div class="service-card-icon">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+        </div>
+        <h3>Data Analytics &amp; AI</h3>
+        <p>Adaptez-vous aux évolutions du marché et prenez le contrôle de vos données. Identifiez comment l'analyse de la donnée et l'intelligence artificielle peuvent vous aider à détecter les fraudes, scorer le risque et personnaliser vos offres.</p>
+        <div class="service-card-link">En savoir plus →</div>
+      </a>
+
+      <a href="/services/finance-transformation" class="service-card">
+        <div class="service-card-icon">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <h3>Finance Transformation</h3>
+        <p>Automatisez et accélérez vos processus comptables et financiers pour piloter vos dépenses, augmenter votre productivité et assurer la conformité de vos opérations (clôtures, reporting réglementaire, consolidation).</p>
+        <div class="service-card-link">En savoir plus →</div>
+      </a>
+
+      <a href="/services/supply-chain" class="service-card">
+        <div class="service-card-icon">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <h3>Supply Chain Management</h3>
+        <p>Optimisez les coûts, augmentez votre rentabilité et gérez les risques opérationnels en assurant visibilité, collaboration et adoption de technologies innovantes. Intégrez durabilité et RSE pour une supply chain performante et responsable.</p>
+        <div class="service-card-link">En savoir plus →</div>
+      </a>
+
+      <a href="/services/customer-experience" class="service-card">
+        <div class="service-card-icon">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <h3>Customer Experience</h3>
+        <p>Améliorez l'engagement de vos clients en leur proposant des expériences omnicanales fluides et adaptées à leurs attentes. Augmentez l'efficacité de votre activité marketing et de votre stratégie digitale.</p>
+        <div class="service-card-link">En savoir plus →</div>
+      </a>
+
+      <a href="/services/murex-trading" class="service-card">
+        <div class="service-card-icon">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+        </div>
+        <h3>Modernisation des plateformes de trading et Murex</h3>
+        <p>Accélérez la transformation de vos marchés financiers avec l'intégration Murex, la gestion des risques de marché, la conformité réglementaire (EMIR, MiFID) et l'innovation durable.</p>
+        <div class="service-card-link">En savoir plus →</div>
+      </a>
+
+      <a href="/services/cybersecurity" class="service-card">
+        <div class="service-card-icon">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3>Cybersécurité</h3>
+        <p>Une approche globale et pragmatique pour sécuriser vos actifs critiques, garantir votre conformité (RGPD, NIS2, DORA) et transformer la gestion des risques cyber en avantage compétitif durable.</p>
+        <div class="service-card-link">En savoir plus →</div>
+      </a>
+
+      <a href="/services/application-management" class="service-card">
+        <div class="service-card-icon">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+        </div>
+        <h3>Gestion des Applications et Maintenance Évolutive</h3>
+        <p>Améliorez la performance de vos systèmes avec l'externalisation de la gestion des applications. VISEO vous accompagne avec des solutions agiles, des SLA garantis et une amélioration continue.</p>
+        <div class="service-card-link">En savoir plus →</div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     5. MÉTHODE D'ACCOMPAGNEMENT
+════════════════════════════════════════ -->
+<section class="method">
+  <div class="method-inner">
+    <div class="method-grid">
+      <div class="method-left">
+        <div class="section-eyebrow" style="color:var(--green);">Notre méthode</div>
+        <h2>Un accompagnement sur mesure, de la stratégie à la mise en production</h2>
+        <p>Chaque mission bancaire démarre par une phase de diagnostic approfondie : analyse des systèmes existants, cartographie des processus, identification des quick wins et définition d'une feuille de route réaliste alignée sur vos contraintes budgétaires et réglementaires.</p>
+        <p>Notre modèle d'engagement combine une direction de projet expérimentée côté VISEO avec une intégration étroite dans vos équipes internes. Nous pratiquons une gouvernance transparente, avec des indicateurs de valeur suivis tout au long du programme — pas seulement à la livraison finale.</p>
+        <p>Nous nous appuyons sur un réseau de 29 implantations mondiales pour mobiliser des expertises locales ou offshore selon les besoins, tout en garantissant une cohérence de méthode et de qualité sur l'ensemble du périmètre.</p>
+        <div class="method-cta">
+          <a href="#" class="btn-primary">Échanger avec un expert</a>
+        </div>
+      </div>
+      <div class="method-visual">
+        <div class="method-img-block">
+          <div class="method-img-block-inner">
+            <svg width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            <span>Notre accompagnement</span>
+          </div>
+        </div>
+        <div class="method-visual-tag">Diagnostic · Roadmap · Delivery · MCO</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     6. FAQ
+════════════════════════════════════════ -->
+<section class="faq">
+  <div class="faq-inner">
+    <div class="faq-left">
+      <div class="section-eyebrow">FAQ</div>
+      <h2>Questions fréquentes</h2>
+      <p>Vous avez une question sur notre approche pour le secteur bancaire ? Nos experts sont disponibles pour un échange sans engagement.</p>
+      <a href="#" class="faq-contact-link">Contacter un expert →</a>
+    </div>
+
+    <div class="faq-list">
+
+      <div class="faq-item open">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <h3>Quels sont les principaux enjeux de transformation digitale pour les banques aujourd'hui ?</h3>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <p>Les banques font face à une convergence de pressions : la conformité réglementaire (DORA obligatoire depuis janvier 2025, Bâle IV, NIS2), la montée en puissance des néobanques et des GAFA sur les services financiers, les exigences croissantes des clients pour des expériences digitales fluides, et la nécessité de valoriser la donnée pour personnaliser les offres et maîtriser les risques. La modernisation du core banking et la résilience opérationnelle sont désormais des impératifs stratégiques, pas de simples projets IT.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <h3>Comment VISEO accompagne-t-il la conformité réglementaire (DORA, NIS2, Bâle IV) ?</h3>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <p>Nous intégrons la conformité dès la phase de conception de chaque projet. Sur DORA, nos équipes accompagnent les établissements sur la gestion des risques TIC, les tests de résilience (TLPT), la cartographie des actifs critiques et la gestion des incidents. Sur NIS2, nous travaillons sur la gouvernance cyber et les processus de notification. Nos consultants collaborent systématiquement avec vos équipes Risk & Compliance pour s'assurer que chaque livrable est aligné sur les exigences réglementaires applicables à votre catégorie d'établissement.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <h3>Avez-vous une expertise spécifique sur les systèmes de core banking et Murex ?</h3>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <p>Oui, VISEO dispose d'une pratique dédiée aux marchés financiers avec une expertise reconnue sur Murex — intégration, montée de version, migration vers MX.3, gestion des risques de marché et conformité réglementaire (EMIR, MiFID, FRTB). Par ailleurs, nos équipes SAP et ERP accompagnent régulièrement des banques sur la modernisation de leurs fonctions Finance, RH et Achats, en lien avec les contraintes spécifiques du secteur (reporting prudentiel, consolidation réglementaire).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <h3>Comment gérez-vous la sécurité et la confidentialité des données dans vos projets bancaires ?</h3>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <p>La sécurité et la confidentialité sont des prérequis non négociables dans tout projet bancaire. Nos équipes appliquent une approche Security by Design et Privacy by Design dès la phase de cadrage. Nous disposons de consultants certifiés CISSP, CISM et ISO 27001, et travaillons en conformité avec les exigences RGPD, DORA et les recommandations de l'ACPR. Les accès aux données sensibles sont gérés selon le principe du moindre privilège, avec traçabilité complète des opérations. Nos engagements contractuels incluent des clauses de confidentialité renforcées adaptées aux contraintes du secteur financier.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <h3>Quels bénéfices concrets peut-on attendre d'un projet IA dans une banque ?</h3>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <p>Les cas d'usage IA les plus matures dans le secteur bancaire génèrent des bénéfices mesurables à court terme : réduction des faux positifs en détection de fraude (jusqu'à 40% sur certains périmètres), automatisation des processus documentaires (KYC, onboarding, analyse de contrats), personnalisation des offres par scoring prédictif, et assistance aux conseillers pour réduire les temps de traitement. Nous recommandons de démarrer par un Discovery Sprint de deux semaines pour identifier les deux ou trois cas d'usage prioritaires avec leurs business cases chiffrés, avant tout engagement de développement.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     7. ARTICLES ASSOCIÉS
+════════════════════════════════════════ -->
+<section class="articles">
+  <div class="articles-inner">
+    <div class="articles-top">
+      <h2>Ressources &amp; insights Banque</h2>
+      <a href="#" class="link-all">Voir toutes les ressources <span></span></a>
+    </div>
+    <div class="articles-list">
+
+      <a href="#" class="article-row">
+        <div class="article-row-left">
+          <div class="article-row-meta">
+            <span class="article-tag">Conformité</span>
+            4 MARS 2026
+          </div>
+          <div class="article-row-title">DORA 2025 : ce que les établissements financiers doivent avoir mis en place dès maintenant</div>
+        </div>
+        <div class="article-row-link">En savoir plus <span></span></div>
+      </a>
+
+      <a href="#" class="article-row">
+        <div class="article-row-left">
+          <div class="article-row-meta">
+            <span class="article-tag">Data &amp; IA</span>
+            14 FÉVRIER 2026
+          </div>
+          <div class="article-row-title">Détection de fraude par IA : retour d'expérience sur un déploiement en production chez une banque retail</div>
+        </div>
+        <div class="article-row-link">En savoir plus <span></span></div>
+      </a>
+
+      <a href="#" class="article-row">
+        <div class="article-row-left">
+          <div class="article-row-meta">
+            <span class="article-tag">Murex</span>
+            28 JANVIER 2026
+          </div>
+          <div class="article-row-title">Migration vers MX.3 : les cinq chantiers critiques à anticiper pour réussir votre projet Murex</div>
+        </div>
+        <div class="article-row-link">En savoir plus <span></span></div>
+      </a>
+
+      <a href="#" class="article-row">
+        <div class="article-row-left">
+          <div class="article-row-meta">
+            <span class="article-tag">Cloud</span>
+            10 JANVIER 2026
+          </div>
+          <div class="article-row-title">Cloud souverain et secteur bancaire : contraintes réglementaires, opportunités et feuille de route</div>
+        </div>
+        <div class="article-row-link">En savoir plus <span></span></div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     8. AUTRES INDUSTRIES
+════════════════════════════════════════ -->
+<section class="other-services">
+  <div class="other-services-inner">
+    <div class="other-services-header">
+      <h2>Autres industries que nous accompagnons</h2>
+      <a href="/industries" class="link-all" style="color:var(--dark); border-bottom:1.5px solid var(--green); padding-bottom:2px; text-decoration:none; font-size:13.5px; font-weight:600; display:inline-flex; align-items:center; gap:8px;">Voir tous les secteurs →</a>
+    </div>
+
+    <div class="industries-grid">
+
+      <a href="/industries/assurance" class="service-card">
+        <div class="service-card-icon">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3>Assurance</h3>
+        <p>Transformation des processus, automatisation des sinistres et valorisation de la donnée pour les assureurs.</p>
+        <div class="service-card-link">Découvrir →</div>
+      </a>
+
+      <a href="/industries/automobile" class="service-card">
+        <div class="service-card-icon">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        </div>
+        <h3>Automobile</h3>
+        <p>Digital commerce, supply chain et expérience client pour les constructeurs et équipementiers automobiles.</p>
+        <div class="service-card-link">Découvrir →</div>
+      </a>
+
+      <a href="/industries/aerospatial" class="service-card">
+        <div class="service-card-icon">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71z"/></svg>
+        </div>
+        <h3>Aérospatial</h3>
+        <p>Gestion des opérations complexes, maintenance prédictive et digitalisation des chaînes de production aéronautiques.</p>
+        <div class="service-card-link">Découvrir →</div>
+      </a>
+
+      <a href="/industries/cpg" class="service-card">
+        <div class="service-card-icon">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>
+        </div>
+        <h3>CPG</h3>
+        <p>Trade marketing, sell-out analytics et transformation omnicanale pour les entreprises de grande consommation.</p>
+        <div class="service-card-link">Découvrir →</div>
+      </a>
+
+      <a href="/industries/agro-industrie" class="service-card">
+        <div class="service-card-icon">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 22V12"/><path d="M5 3c0 8 7 9 7 9s7-1 7-9"/></svg>
+        </div>
+        <h3>Agro-industrie</h3>
+        <p>Traçabilité, optimisation des opérations et digitalisation des processus de production agroalimentaires.</p>
+        <div class="service-card-link">Découvrir →</div>
+      </a>
+
+      <a href="/industries/energie" class="service-card">
+        <div class="service-card-icon">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        </div>
+        <h3>Énergie</h3>
+        <p>Transition énergétique, smart grid, gestion d'actifs et conformité réglementaire pour les acteurs de l'énergie.</p>
+        <div class="service-card-link">Découvrir →</div>
+      </a>
+
+      <a href="/industries/services-publics" class="service-card">
+        <div class="service-card-icon">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <h3>Services publics</h3>
+        <p>Dématérialisation, modernisation des SI et amélioration de la relation citoyens pour les organisations publiques.</p>
+        <div class="service-card-link">Découvrir →</div>
+      </a>
+
+      <a href="/industries/luxe-fashion" class="service-card">
+        <div class="service-card-icon">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <h3>Luxe &amp; Fashion</h3>
+        <p>Expérience client premium, e-commerce de luxe et gestion de la traçabilité produit pour les maisons de luxe.</p>
+        <div class="service-card-link">Découvrir →</div>
+      </a>
+
+      <a href="/industries/manufacturing" class="service-card">
+        <div class="service-card-icon">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+        </div>
+        <h3>Manufacturing</h3>
+        <p>Industrie 4.0, maintenance prédictive, optimisation de la chaîne de valeur et ERP cloud pour les industriels.</p>
+        <div class="service-card-link">Découvrir →</div>
+      </a>
+
+      <a href="/industries/retail-distribution" class="service-card">
+        <div class="service-card-icon">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        </div>
+        <h3>Retail &amp; Distribution</h3>
+        <p>Commerce omnicanal, gestion des stocks, analyse des ventes et expérience client pour les acteurs du retail.</p>
+        <div class="service-card-link">Découvrir →</div>
+      </a>
+
+      <a href="/industries/sante-pharma" class="service-card">
+        <div class="service-card-icon">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </div>
+        <h3>Santé &amp; Pharma</h3>
+        <p>Digitalisation des parcours patients, conformité réglementaire et data science pour les acteurs de la santé.</p>
+        <div class="service-card-link">Découvrir →</div>
+      </a>
+
+      <a href="/industries/transport" class="service-card">
+        <div class="service-card-icon">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        </div>
+        <h3>Transport</h3>
+        <p>Optimisation des flux, gestion des flottes, expérience voyageur et transition digitale pour le secteur transport.</p>
+        <div class="service-card-link">Découvrir →</div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     FOOTER
+════════════════════════════════════════ -->
+<footer>
+  <div class="footer-logo">VISEO</div>
+  <div class="footer-links">
+    <a href="#">Mentions légales</a>
+    <a href="#">Politique de confidentialité</a>
+    <a href="#">Cookies</a>
+    <a href="#">Contact</a>
+  </div>
+  <div class="footer-copy">© 2026 VISEO Global. Tous droits réservés.</div>
+</footer>
+
+<script>
+  function toggleFaq(question) {
+    const item = question.closest('.faq-item');
+    item.classList.toggle('open');
+  }
+</script>
+
+</body>
+</html>
